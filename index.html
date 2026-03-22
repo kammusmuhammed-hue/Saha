@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAMMUS SAHA 7/24</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #050505;
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Glitch Animasyonlu Başlık */
+        .marquee-container {
+            background: linear-gradient(90deg, #ff00cc, #333399, #00ffff, #ff00cc);
+            background-size: 300% 100%;
+            animation: gradientMove 3s ease infinite;
+            padding: 30px 0;
+            overflow: hidden;
+            border-bottom: 4px solid #ff00cc;
+            box-shadow: 0 0 50px rgba(255,0,204,0.6);
+            position: relative;
+        }
+
+        .marquee-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0,0,0,0.1) 2px,
+                rgba(0,0,0,0.1) 4px
+            );
+            pointer-events: none;
+            animation: scanline 8s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .marquee-content {
+            display: flex;
+            animation: marquee 6s linear infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .marquee-text {
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            padding: 0 80px;
+            text-shadow: 
+                0 0 10px #fff,
+                0 0 20px #ff00cc,
+                0 0 40px #ff00cc,
+                0 0 80px #ff00cc,
+                0 0 120px #ff00cc;
+            animation: glitch 2s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+        }
+
+        .marquee-separator {
+            font-size: 3rem;
+            animation: rotate 2s linear infinite;
+            text-shadow: 0 0 30px #fff;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.3); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        /* Ana Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #ff00cc, #00ffff, #ff00cc);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+        }
+
+        /* IBAN Grid - 2 Sütun */
+        .iban-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        /* IBAN Kartları - Cyberpunk Style */
+        .iban-card {
+            background: linear-gradient(145deg, #0a0a0a, #151515);
+            border-radius: 25px;
+            padding: 35px;
+            border: 1px solid #333;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 
+                0 10px 40px rgba(0,0,0,0.8),
+                inset 0 1px 0 rgba(255,255,255,0.05);
+        }
+
+        .iban-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff00cc, #00ffff);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .iban-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: #ff00cc;
+            box-shadow: 
+                0 25px 80px rgba(255,0,204,0.4),
+                0 0 0 1px rgba(255,0,204,0.3);
+        }
+
+        .iban-card:hover::before {
+            opacity: 1;
+            animation: borderFlow 2s linear infinite;
+        }
+
+        @keyframes borderFlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* Durum Rozeti */
+        .status-badge {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-aktif {
+            background: linear-gradient(135deg, #00d084 0%, #00ff88 100%);
+            color: #000;
+            box-shadow: 
+                0 0 20px rgba(0,208,132,0.6),
+                0 0 40px rgba(0,208,132,0.3);
+            animation: pulseGreen 2s infinite;
+        }
+
+        .status-aktif::before {
+            content: '●';
+            animation: blink 1s infinite;
+        }
+
+        @keyframes pulseGreen {
+            0%, 100% { box-shadow: 0 0 20px rgba(0,208,132,0.6); }
+            50% { box-shadow: 0 0 40px rgba(0,208,132,1); }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .status-pasif {
+            background: linear-gradient(135deg, #ff4757 0%, #ff6b6b 100%);
+            color: #fff;
+            opacity: 0.9;
+            box-shadow: 0 0 20px rgba(255,71,87,0.4);
+        }
+
+        .status-pasif::before {
+            content: '○';
+        }
+
+        /* Kart İçerik */
+        .card-content {
+            position: relative;
+            z-index: 5;
+        }
+
+        .bank-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .bank-icon {
+            font-size: 3.5rem;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.3));
+        }
+
+        .bank-info {
+            flex: 1;
+        }
+
+        .isim {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            text-shadow: 0 0 20px rgba(255,255,255,0.3);
+        }
+
+        .aciklama-tag {
+            display: inline-block;
+            background: linear-gradient(90deg, #333399, #00ffff);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(0,255,255,0.3);
+        }
+
+        /* IBAN Bölümü */
+        .iban-section {
+            background: rgba(0,0,0,0.4);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .iban-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,0,204,0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .iban-section:hover::before {
+            left: 100%;
+        }
+
+        .iban-label {
+            font-size: 0.7rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .iban-number {
+            font-family: 'Courier New', monospace;
+            font-size: 1.4rem;
+            letter-spacing: 3px;
+            color: #00ffff;
+            text-shadow: 0 0 10px rgba(0,255,255,0.5);
+            display: block;
+            word-break: break-all;
+            margin-bottom: 15px;
+        }
+
+        /* Kopyalama Butonu */
+        .copy-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff00cc 0%, #333399 100%);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 5px 20px rgba(255,0,204,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .copy-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .copy-btn:hover::before {
+            left: 100%;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,0,204,0.6);
+        }
+
+        .copy-btn:active {
+            transform: translateY(0);
+        }
+
+        .copy-btn.copied {
+            background: linear-gradient(135deg, #00d084 0%, #00ff88 100%);
+            box-shadow: 0 5px 20px rgba(0,208,132,0.6);
+        }
+
+        /* Boş Durum - Ultra Modern */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 150px 20px;
+            position: relative;
+        }
+
+        .empty-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,0,204,0.2), transparent);
+            filter: blur(60px);
+            animation: pulse 4s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+        }
+
+        .empty-icon {
+            font-size: 6rem;
+            margin-bottom: 30px;
+            opacity: 0.3;
+            position: relative;
+            z-index: 1;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .empty-text {
+            font-size: 1.5rem;
+            color: #444;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .empty-sub {
+            color: #333;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 40px;
+            border-top: 1px solid #222;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #ff00cc, transparent);
+        }
+
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: #00ff88;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .live-pulse {
+            width: 12px;
+            height: 12px;
+            background: #00ff88;
+            border-radius: 50%;
+            box-shadow: 0 0 20px #00ff88;
+            animation: livePulse 1.5s infinite;
+        }
+
+        @keyframes livePulse {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+
+        .footer-text {
+            color: #333;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .iban-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .marquee-text {
+                font-size: 2rem;
+                letter-spacing: 5px;
+            }
+            
+            .isim {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .marquee-text {
+                font-size: 1.3rem;
+                letter-spacing: 2px;
+            }
+            
+            .iban-card {
+                padding: 25px;
+            }
+            
+            .iban-number {
+                font-size: 1rem;
+                letter-spacing: 1px;
+            }
+            
+            .copy-btn {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ff00cc, #333399, #00ffff);
+            border-radius: 6px;
+            border: 3px solid #050505;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #ff00cc;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Glitch Animasyonlu Başlık -->
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span class="marquee-text">KAMMUS SAHA 7/24</span>
+            <span class="marquee-separator">◈</span>
+            <span class="marquee-text">KAMMUS SAHA 7/24</span>
+            <span class="marquee-separator">◈</span>
+            <span class="marquee-text">KAMMUS SAHA 7/24</span>
+            <span class="marquee-separator">◈</span>
+            <span class="marquee-text">KAMMUS SAHA 7/24</span>
+            <span class="marquee-separator">◈</span>
+        </div>
+    </div>
+
+    <!-- Ana İçerik -->
+    <div class="container">
+        <div class="header">
+            <h1>⚡ HavalE / EFT ⚡</h1>
+            <p>7/24 Anında Transfer Sistemi</p>
+        </div>
+
+        <!-- IBAN Grid - 2 Sütun Yan Yana -->
+        <div class="iban-grid" id="ibanList">
+            
+            <!-- BOŞ - Bot eklemeden hiçbir şey çıkmayacak -->
+            <div class="empty-state">
+                <div class="empty-glow"></div>
+                <div class="empty-icon">📭</div>
+                <div class="empty-text">Sistem Hazır</div>
+                <div class="empty-sub">Bot üzerinden IBAN eklenecek...</div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="live-indicator">
+                <span class="live-pulse"></span>
+                <span>Bot Aktif • Beklemede</span>
+            </div>
+            <p class="footer-text">© 2024 KAMMUS SAHA 7/24 • TÜM HAKLARI SAKLIDIR</p>
+        </div>
+    </div>
+
+    <script>
+        // IBAN Kopyalama Butonu
+        function copyIban(button, iban) {
+            navigator.clipboard.writeText(iban).then(() => {
+                const originalHTML = button.innerHTML;
+                
+                button.classList.add('copied');
+                button.innerHTML = '✅ KOPYALANDI';
+                
+                setTimeout(() => {
+                    button.classList.remove('copied');
+                    button.innerHTML = originalHTML;
+                }, 2000);
+            }).catch(err => {
+                alert('Kopyalama başarısız: ' + err);
+            });
+        }
+
+        // Örnek: Bot'dan veri gelecek şekilde hazır fonksiyon
+        function addIbanCard(isim, soyisim, iban, aciklama, durum) {
+            const list = document.getElementById('ibanList');
+            const emptyState = list.querySelector('.empty-state');
+            
+            if (emptyState) {
+                emptyState.remove();
+            }
+
+            const statusClass = durum === 'aktif' ? 'status-aktif' : 'status-pasif';
+            const statusText = durum === 'aktif' ? 'AKTİF' : 'PASİF';
+            const fullName = isim + ' ' + soyisim;
+            const cleanIban = iban.replace(/\s/g, '');
+            const formattedIban = cleanIban.replace(/(.{4})/g, '$1 ').trim();
+
+            const card = document.createElement('div');
+            card.className = 'iban-card';
+            card.innerHTML = `
+                <span class="status-badge ${statusClass}">${statusText}</span>
+                <div class="card-content">
+                    <div class="bank-header">
+                        <div class="bank-icon">🏦</div>
+                        <div class="bank-info">
+                            <div class="isim">${fullName}</div>
+                            <span class="aciklama-tag">${aciklama}</span>
+                        </div>
+                    </div>
+                    <div class="iban-section">
+                        <span class="iban-label">IBAN Numarası</span>
+                        <span class="iban-number">${formattedIban}</span>
+                        <button class="copy-btn" onclick="copyIban(this, '${cleanIban}')">
+                            <span>📋</span>
+                            <span>KOPYALA</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            list.appendChild(card);
+            
+            // Animasyonla ekle
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            setTimeout(() => {
+                card.style.transition = 'all 0.5s ease';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 100);
+        }
+
+        // Demo: Test için (sonra silinebilir)
+        // addIbanCard('Ahmet', 'Yılmaz', 'TR001234567890123456789012', 'Havale/EFT', 'aktif');
+    </script>
+
+</body>
+</html>
